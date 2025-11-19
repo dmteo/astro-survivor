@@ -1,0 +1,219 @@
+:root {
+  --primary-color: #00f3ff;
+  --secondary-color: #ff0055;
+  --bg-color: #050510;
+  --ui-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  font-family: var(--ui-font);
+  color: white;
+}
+
+#game-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#ui-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Let clicks pass through to canvas/controls when not on UI elements */
+}
+
+/* HUD */
+#hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+#score-display,
+#wave-display {
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 0 0 10px var(--primary-color);
+  font-family: 'Orbitron', sans-serif;
+  /* Sci-fi font if available, fallback to sans-serif */
+}
+
+#energy-bar-container {
+  display: none;
+  /* Hidden as per new design */
+}
+
+/* Menus */
+.menu-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5, 5, 16, 0.7);
+  backdrop-filter: blur(10px);
+  /* Enhanced glassmorphism */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.hidden {
+  display: none !important;
+}
+
+h1 {
+  font-size: 72px;
+  margin-bottom: 40px;
+  background: linear-gradient(to bottom, #fff, var(--primary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(0, 243, 255, 0.5);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 5px;
+}
+
+h2 {
+  font-size: 48px;
+  color: var(--secondary-color);
+  text-shadow: 0 0 20px var(--secondary-color);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 3px;
+}
+
+.menu-btn {
+  background: rgba(0, 243, 255, 0.1);
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  padding: 15px 50px;
+  font-size: 24px;
+  margin: 15px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: bold;
+  min-width: 280px;
+  pointer-events: auto;
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.menu-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+
+.menu-btn:hover::before {
+  left: 100%;
+}
+
+.menu-btn:hover {
+  background: var(--primary-color);
+  color: #000;
+  box-shadow: 0 0 30px var(--primary-color);
+  transform: scale(1.05);
+}
+
+.setting-row {
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Orbitron', sans-serif;
+}
+
+input[type=range] {
+  width: 300px;
+  accent-color: var(--primary-color);
+  height: 5px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  outline: none;
+}
+
+/* Mobile Controls */
+#mobile-controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Allow clicks to pass through, we'll handle touch events specifically */
+  display: none;
+  /* Hidden by default, shown via JS if mobile */
+}
+
+.touch-zone {
+  position: absolute;
+  bottom: 0;
+  width: 50%;
+  height: 50%;
+  pointer-events: auto;
+  /* border: 1px solid rgba(255, 255, 255, 0.1); Debugging */
+}
+
+#joystick-zone-left {
+  left: 0;
+}
+
+#joystick-zone-right {
+  right: 0;
+}
+
+@media (max-width: 768px) {
+  #mobile-controls {
+    display: block;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  .menu-btn {
+    padding: 12px 30px;
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Space Bullet Heaven</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="game-container">
+      <canvas id="game-canvas"></canvas>
+      
+      <!-- UI Overlay -->
+      <div id="ui-layer">
+        <div id="hud">
+          <div id="score-display">Score: 0</div>
+          <div id="energy-bar-container">
+            <div id="energy-bar"></div>
+            <div id="energy-text">ENERGY</div>
+          </div>
+          <div id="wave-display">Wave: 1</div>
+        </div>
+
+        <div id="main-menu" class="menu-screen">
+          <h1>ASTRO SURVIVOR</h1>
+          <button id="start-btn" class="menu-btn">START MISSION</button>
+          <button id="settings-btn" class="menu-btn">SETTINGS</button>
+        </div>
+
+        <div id="settings-menu" class="menu-screen hidden">
+          <h2>SETTINGS</h2>
+          <div class="setting-row">
+            <label>Master Volume</label>
+            <input type="range" id="volume-slider" min="0" max="100" value="50">
+          </div>
+          <button id="back-btn" class="menu-btn">BACK</button>
+        </div>
+
+        <div id="game-over-screen" class="menu-screen hidden">
+          <h2>MISSION FAILED</h2>
+          <p id="final-score">Score: 0</p>
+          <button id="restart-btn" class="menu-btn">RETRY</button>
+          <button id="menu-btn" class="menu-btn">MAIN MENU</button>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div id="mobile-controls">
+          <div id="joystick-zone-left" class="touch-zone"></div>
+          <div id="joystick-zone-right" class="touch-zone"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
